@@ -110,6 +110,15 @@ body.listen .cal .cell.lv4{background:var(--sky);border-color:var(--sky);color:#
 .ep.watched{border-color:var(--moss);background:linear-gradient(180deg,#F6FBF4,#FFFDF7)}
 .ep.watched::after{content:"已看";position:absolute;top:-8px;right:8px;font-size:10px;background:var(--moss);color:#fff;padding:1px 6px;border-radius:6px}
 .ep.next{border-color:var(--gold);border-style:dashed}
+.ep .ep-count{position:absolute;right:10px;bottom:8px;font-family:ui-monospace,"SF Mono",monospace;font-size:11px;font-weight:700;color:var(--rust)}
+.ep.watched .ep-meta{padding-right:52px}
+.subh{font-family:"Songti SC","STSong",serif;font-size:18px;font-weight:700;margin:26px 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.subh .subhint{font-size:12px;color:var(--ink-soft);font-weight:400;font-family:"PingFang SC",sans-serif}
+.ort-empty{grid-column:1/-1;border:2px dashed var(--line);border-radius:12px;padding:16px;font-size:13px;color:var(--ink-soft);text-align:center}
+h2 .fold{margin-left:auto;font:inherit;font-size:12px;font-weight:600;color:var(--ink-soft);background:transparent;
+  border:1px solid var(--line);border-radius:999px;padding:2px 12px;cursor:pointer;align-self:center}
+h2 .fold:hover{color:var(--rust);border-color:var(--rust)}
+section.folded > *:not(h2){display:none}
 
 /* 熏听池 */
 .pool{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
@@ -203,23 +212,33 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
   </div>
 
   <div id="panel-video">
+    <h3 class="subh">主素材 · Wow English 16 集<span class="subhint">已看 8/16 集 · 累计 26 遍</span></h3>
     <div class="mat-grid">
-    <div class="ep watched"><span class="ep-no">01</span><span class="ep-title">你好，我们开始吧</span><span class="ep-meta"><span>3:55</span><span>已看</span></span></div>
-    <div class="ep watched"><span class="ep-no">02</span><span class="ep-title">颜色</span><span class="ep-meta"><span>3:52</span><span>已看</span></span></div>
-    <div class="ep watched"><span class="ep-no">03</span><span class="ep-title">花园1</span><span class="ep-meta"><span>4:46</span><span>已看</span></span></div>
-    <div class="ep watched"><span class="ep-no">04</span><span class="ep-title">花园2</span><span class="ep-meta"><span>4:51</span><span>已看</span></span></div>
-    <div class="ep watched"><span class="ep-no">05</span><span class="ep-title">玩具1</span><span class="ep-meta"><span>3:53</span><span>已看</span></span></div>
-    <div class="ep watched"><span class="ep-no">06</span><span class="ep-title">玩具2</span><span class="ep-meta"><span>5:06</span><span>已看</span></span></div>
-    <div class="ep watched"><span class="ep-no">07</span><span class="ep-title">身体1</span><span class="ep-meta"><span>4:28</span><span>已看</span></span></div>
-    <div class="ep watched"><span class="ep-no">08</span><span class="ep-title">身体2</span><span class="ep-meta"><span>4:13</span><span>已看</span></span></div>
-    <div class="ep next"><span class="ep-no">09</span><span class="ep-title">食物1</span><span class="ep-meta"><span>4:44</span><span>下一集</span></span></div>
-    <div class="ep"><span class="ep-no">10</span><span class="ep-title">食物2</span><span class="ep-meta"><span>4:00</span><span></span></span></div>
-    <div class="ep"><span class="ep-no">11</span><span class="ep-title">昆虫（上）</span><span class="ep-meta"><span>4:53</span><span></span></span></div>
-    <div class="ep"><span class="ep-no">12</span><span class="ep-title">昆虫（下）</span><span class="ep-meta"><span>4:19</span><span></span></span></div>
-    <div class="ep"><span class="ep-no">13</span><span class="ep-title">感受（上）</span><span class="ep-meta"><span>3:33</span><span></span></span></div>
-    <div class="ep"><span class="ep-no">14</span><span class="ep-title">感受（下）</span><span class="ep-meta"><span>4:47</span><span></span></span></div>
-    <div class="ep"><span class="ep-no">15</span><span class="ep-title">衣服（上）</span><span class="ep-meta"><span>5:14</span><span></span></span></div>
-    <div class="ep"><span class="ep-no">16</span><span class="ep-title">衣服（下）</span><span class="ep-meta"><span>4:33</span><span></span></span></div>
+    <div class="ep watched"><span class="ep-no">01</span><span class="ep-title">你好，我们开始吧</span><span class="ep-meta"><span>3:55</span><span>已看</span></span><span class="ep-count">×1 遍</span></div>
+    <div class="ep watched"><span class="ep-no">02</span><span class="ep-title">颜色</span><span class="ep-meta"><span>3:52</span><span>已看</span></span><span class="ep-count">×8 遍</span></div>
+    <div class="ep watched"><span class="ep-no">03</span><span class="ep-title">花园1</span><span class="ep-meta"><span>4:46</span><span>已看</span></span><span class="ep-count">×2 遍</span></div>
+    <div class="ep watched"><span class="ep-no">04</span><span class="ep-title">花园2</span><span class="ep-meta"><span>4:51</span><span>已看</span></span><span class="ep-count">×5 遍</span></div>
+    <div class="ep watched"><span class="ep-no">05</span><span class="ep-title">玩具1</span><span class="ep-meta"><span>3:53</span><span>已看</span></span><span class="ep-count">×3 遍</span></div>
+    <div class="ep watched"><span class="ep-no">06</span><span class="ep-title">玩具2</span><span class="ep-meta"><span>5:06</span><span>已看</span></span><span class="ep-count">×4 遍</span></div>
+    <div class="ep watched"><span class="ep-no">07</span><span class="ep-title">身体1</span><span class="ep-meta"><span>4:28</span><span>已看</span></span><span class="ep-count">×2 遍</span></div>
+    <div class="ep watched"><span class="ep-no">08</span><span class="ep-title">身体2</span><span class="ep-meta"><span>4:13</span><span>已看</span></span><span class="ep-count">×1 遍</span></div>
+    <div class="ep next"><span class="ep-no">09</span><span class="ep-title">食物1</span><span class="ep-meta"><span>4:44</span><span>下一集</span></span><span class="ep-count">—</span></div>
+    <div class="ep"><span class="ep-no">10</span><span class="ep-title">食物2</span><span class="ep-meta"><span>4:00</span><span></span></span><span class="ep-count">—</span></div>
+    <div class="ep"><span class="ep-no">11</span><span class="ep-title">昆虫（上）</span><span class="ep-meta"><span>4:53</span><span></span></span><span class="ep-count">—</span></div>
+    <div class="ep"><span class="ep-no">12</span><span class="ep-title">昆虫（下）</span><span class="ep-meta"><span>4:19</span><span></span></span><span class="ep-count">—</span></div>
+    <div class="ep"><span class="ep-no">13</span><span class="ep-title">感受（上）</span><span class="ep-meta"><span>3:33</span><span></span></span><span class="ep-count">—</span></div>
+    <div class="ep"><span class="ep-no">14</span><span class="ep-title">感受（下）</span><span class="ep-meta"><span>4:47</span><span></span></span><span class="ep-count">—</span></div>
+    <div class="ep"><span class="ep-no">15</span><span class="ep-title">衣服（上）</span><span class="ep-meta"><span>5:14</span><span></span></span><span class="ep-count">—</span></div>
+    <div class="ep"><span class="ep-no">16</span><span class="ep-title">衣服（下）</span><span class="ep-meta"><span>4:33</span><span></span></span><span class="ep-count">—</span></div>
+    </div>
+    <h3 class="subh">配套素材 · 牛津树<span class="subhint">看了的才列出来</span></h3>
+    <div class="mat-grid"><div class="ort-empty">暂无已看记录 · 家长反馈后按书名列出播放次数</div></div>
+    <h3 class="subh">配套素材 · 绘本动画<span class="subhint">累计 11 遍</span></h3>
+    <div class="mat-grid">
+    <div class="ep watched"><span class="ep-no">绘本</span><span class="ep-title">毛毛虫</span><span class="ep-meta"><span>—</span><span>已看</span></span><span class="ep-count">×6 遍</span></div>
+    <div class="ep watched"><span class="ep-no">绘本</span><span class="ep-title">Brown Bear</span><span class="ep-meta"><span>—</span><span>已看</span></span><span class="ep-count">×3 遍</span></div>
+    <div class="ep watched"><span class="ep-no">绘本</span><span class="ep-title">红气球</span><span class="ep-meta"><span>—</span><span>已看</span></span><span class="ep-count">×1 遍</span></div>
+    <div class="ep watched"><span class="ep-no">绘本</span><span class="ep-title">Go Away</span><span class="ep-meta"><span>—</span><span>已看</span></span><span class="ep-count">×1 遍</span></div>
     </div>
   </div>
   <div id="panel-listen" style="display:none">
@@ -425,6 +444,18 @@ const io = new IntersectionObserver((es) => {
   es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// 大标题折叠
+document.querySelectorAll("h2").forEach(h => {
+  const b = document.createElement("button");
+  b.className = "fold"; b.type = "button"; b.textContent = "收起";
+  const sec = h.closest("section");
+  b.onclick = () => {
+    sec.classList.toggle("folded");
+    b.textContent = sec.classList.contains("folded") ? "展开" : "收起";
+  };
+  h.appendChild(b);
+});
 window.addEventListener('load', () => { drawTracks(); });
 </script>
 </body>
