@@ -6,175 +6,103 @@
 <title>英语启蒙执行台账 · DYY 家</title>
 <style>
 :root{
-  --paper:#FBF5E9;
-  --paper-2:#F4ECDC;
-  --ink:#1E2A26;
-  --ink-soft:#4B5A52;
-  --moss:#3E6B4F;
-  --rust:#C1502E;
-  --gold:#D7A03C;
-  --sky:#6C97AE;
-  --line:#D8CDB6;
-  --card:#FFFDF7;
-  --radius:18px;
+  --paper:#FBF5E9; --paper-2:#F4ECDC; --ink:#1E2A26; --ink-soft:#4B5A52;
+  --moss:#3E6B4F; --rust:#C1502E; --gold:#D7A03C; --sky:#6C97AE;
+  --line:#D8CDB6; --card:#FFFDF7; --radius:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{
   font-family:"PingFang SC","Hiragino Sans GB","Songti SC",system-ui,sans-serif;
-  background:var(--paper);
-  color:var(--ink);
-  line-height:1.7;
-  -webkit-font-smoothing:antialiased;
+  background:var(--paper); color:var(--ink); line-height:1.7; -webkit-font-smoothing:antialiased;
   background-image:
     radial-gradient(circle at 12% 8%, rgba(215,160,60,.10), transparent 40%),
     radial-gradient(circle at 88% 0%, rgba(108,151,174,.10), transparent 38%),
     repeating-linear-gradient(0deg, rgba(30,42,38,.018) 0 1px, transparent 1px 28px);
 }
 .wrap{max-width:1040px;margin:0 auto;padding:48px 22px 90px}
-
-/* ── 头部 ── */
 header{position:relative;padding-bottom:30px;border-bottom:2px dashed var(--line)}
-.kicker{
-  font-size:12px;letter-spacing:.32em;text-transform:uppercase;
-  color:var(--moss);font-weight:600;margin-bottom:14px;
-  display:flex;align-items:center;gap:10px;
-}
+.kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--moss);font-weight:600;
+  margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .kicker::before{content:"";width:26px;height:2px;background:var(--rust);display:inline-block}
-h1{
-  font-family:"Songti SC","STSong",serif;
-  font-size:clamp(34px,6vw,58px);line-height:1.08;font-weight:700;
-  letter-spacing:-.01em;margin-bottom:14px;
-}
+h1{font-family:"Songti SC","STSong",serif;font-size:clamp(34px,6vw,58px);line-height:1.08;font-weight:700;
+  letter-spacing:-.01em;margin-bottom:14px}
 h1 em{font-style:normal;color:var(--rust);position:relative}
-h1 em::after{
-  content:"";position:absolute;left:0;right:0;bottom:4px;height:9px;
-  background:rgba(215,160,60,.42);z-index:-1;border-radius:4px;
-}
-.sub{color:var(--ink-soft);font-size:15px;max-width:640px}
-.stamp{
-  position:absolute;top:2px;right:0;transform:rotate(6deg);
-  border:2px solid var(--rust);color:var(--rust);
-  padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;
-  letter-spacing:.12em;background:rgba(193,80,46,.05);
-  box-shadow:2px 3px 0 rgba(193,80,46,.15);
-}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:9px;
+  background:rgba(215,160,60,.42);z-index:-1;border-radius:4px}
+.sub{color:var(--ink-soft);font-size:15px;max-width:660px}
+.stamp{position:absolute;top:2px;right:0;transform:rotate(6deg);border:2px solid var(--rust);color:var(--rust);
+  padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;letter-spacing:.12em;
+  background:rgba(193,80,46,.05);box-shadow:2px 3px 0 rgba(193,80,46,.15)}
 @media(max-width:640px){.stamp{position:static;display:inline-block;transform:none;margin-bottom:18px}}
 
-/* ── 数字卡 ── */
+/* 数字卡 */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:30px 0 10px}
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
-.stat{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px 18px 16px;position:relative;overflow:hidden;
-  transition:transform .25s ease, box-shadow .25s ease;
-}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;
+  position:relative;overflow:hidden;transition:transform .25s ease, box-shadow .25s ease}
 .stat:hover{transform:translateY(-3px);box-shadow:0 12px 26px -16px rgba(30,42,38,.5)}
 .stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--moss)}
 .stat:nth-child(2)::before{background:var(--gold)}
 .stat:nth-child(3)::before{background:var(--sky)}
 .stat:nth-child(4)::before{background:var(--rust)}
-.stat:nth-child(5)::before{background:var(--gold)}
 .stat .num{font-family:"Songti SC",serif;font-size:34px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
 .stat .num small{font-size:15px;font-weight:400;color:var(--ink-soft);margin-left:4px;font-family:inherit}
 .stat .lbl{font-size:12.5px;color:var(--ink-soft);margin-top:6px;letter-spacing:.04em}
 .stat .note{font-size:11.5px;color:var(--moss);margin-top:4px;font-weight:600}
 
-/* ── 区块标题 ── */
 section{margin-top:52px}
-h2{
-  font-family:"Songti SC","STSong",serif;font-size:26px;font-weight:700;
-  display:flex;align-items:baseline;gap:12px;margin-bottom:6px;
-}
-h2 .idx{
-  font-family:ui-monospace,"SF Mono",monospace;font-size:12px;color:var(--rust);
-  font-weight:700;letter-spacing:.1em;
-}
+h2{font-family:"Songti SC","STSong",serif;font-size:26px;font-weight:700;display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+h2 .idx{font-family:ui-monospace,"SF Mono",monospace;font-size:12px;color:var(--rust);font-weight:700;letter-spacing:.1em}
 .hint{font-size:13px;color:var(--ink-soft);margin-bottom:18px}
 
-/* ── 图表 ── */
-.chart-card{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:24px 22px 16px;
-}
+/* tab */
+.tabbar{display:flex;gap:8px;margin-bottom:14px}
+.tabbtn{font:inherit;font-size:14.5px;font-weight:600;padding:8px 20px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink-soft)}
+.tabbtn.active{background:var(--moss);border-color:var(--moss);color:#fff}
+.tabbtn.active[data-tab="listen"]{background:var(--sky);border-color:var(--sky)}
+.dims{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.dimbtn{font:inherit;font-size:12.5px;padding:4px 14px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:transparent;color:var(--ink-soft)}
+.dimbtn.active{border-color:var(--rust);color:var(--rust);background:rgba(193,80,46,.06);font-weight:600}
+.tabmeta{font-size:13px;color:var(--ink-soft);margin-bottom:12px}
+.tabmeta b{color:var(--ink)}
+
+.chart-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px 16px}
+.chart-note{font-size:12px;color:var(--ink-soft);margin-top:12px}
+.chart-empty{font-size:13px;color:var(--ink-soft);padding:40px 0;text-align:center}
 .bars{display:flex;align-items:flex-end;gap:12px;height:200px;padding-top:10px}
-.bar-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%}
-.bar{
-  width:100%;max-width:56px;border-radius:10px 10px 4px 4px;
-  background:linear-gradient(180deg,var(--moss),#2F5440);
-  position:relative;height:0;transition:height 1.1s cubic-bezier(.2,.8,.2,1);
-  min-height:4px;
-}
-.bar-col.wknd .bar{background:linear-gradient(180deg,var(--rust),#9C3C22)}
-.bar-col .val{font-size:12px;font-weight:700;color:var(--ink)}
-.bar-col .day{font-size:12px;color:var(--ink-soft)}
-.bars-axis{border-top:1px solid var(--line);margin-top:2px;padding-top:10px;display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft)}
-.chart-legend{display:flex;gap:18px;font-size:12px;color:var(--ink-soft);margin-top:12px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.bar-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%;min-width:0}
+.bar-wrapper{width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
+.bar{width:100%;max-width:56px;border-radius:10px 10px 4px 4px;
+  background:linear-gradient(180deg,var(--moss),#2F5440);height:0;
+  transition:height 1.1s cubic-bezier(.2,.8,.2,1);min-height:4px}
+body.listen .bar{background:linear-gradient(180deg,var(--sky),#4f7b92)}
+.bar-col .val{font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
+.bar-col .day{font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 
-/* ── 周计划 timeline ── */
-.weeks{display:grid;gap:16px}
-.week-card{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px 22px;display:grid;grid-template-columns:150px 1fr;gap:20px;
-  transition:transform .25s ease;
-}
-.week-card:hover{transform:translateY(-2px)}
-@media(max-width:700px){.week-card{grid-template-columns:1fr;gap:10px}}
-.week-tag .w-num{font-family:"Songti SC",serif;font-size:20px;font-weight:700}
-.week-tag .w-date{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
-.pill{
-  display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;margin-top:8px;
-  border:1px solid currentColor;letter-spacing:.04em;
-}
-.pill.done{color:var(--moss);background:rgba(62,107,79,.08)}
-.pill.plan{color:var(--sky);background:rgba(108,151,174,.10)}
-.pill.gap{color:#8a7a55;background:rgba(215,160,60,.12)}
-.week-body p{font-size:14.5px}
-.week-body .focus{font-weight:600;color:var(--moss)}
-.week-body ul{list-style:none;margin-top:8px;font-size:13.5px;color:var(--ink-soft)}
-.week-body li{padding-left:16px;position:relative}
-.week-body li::before{content:"·";position:absolute;left:2px;color:var(--rust);font-weight:700}
+/* 日历图 */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .cw{font-size:11px;color:var(--ink-soft);text-align:center;padding-bottom:2px}
+.cal .cell{aspect-ratio:1/1;border-radius:8px;border:1px solid var(--line);background:var(--paper-2);
+  display:flex;flex-direction:column;justify-content:space-between;padding:5px 6px;font-size:11px;color:var(--ink-soft)}
+.cal .cell .d{font-family:ui-monospace,"SF Mono",monospace}
+.cal .cell .v{font-size:11px;font-weight:700;align-self:flex-end}
+.cal .cell.lv1{background:rgba(62,107,79,.14);border-color:rgba(62,107,79,.3);color:var(--ink)}
+.cal .cell.lv2{background:rgba(62,107,79,.32);border-color:rgba(62,107,79,.45);color:#fff}
+.cal .cell.lv3{background:rgba(62,107,79,.58);border-color:rgba(62,107,79,.7);color:#fff}
+.cal .cell.lv4{background:var(--moss);border-color:var(--moss);color:#fff}
+body.listen .cal .cell.lv1{background:rgba(108,151,174,.16);border-color:rgba(108,151,174,.32);color:var(--ink)}
+body.listen .cal .cell.lv2{background:rgba(108,151,174,.36);border-color:rgba(108,151,174,.5);color:#fff}
+body.listen .cal .cell.lv3{background:rgba(108,151,174,.6);border-color:rgba(108,151,174,.72);color:#fff}
+body.listen .cal .cell.lv4{background:var(--sky);border-color:var(--sky);color:#fff}
+.cal .cell.out{visibility:hidden}
+.cal-legend{display:flex;justify-content:flex-end;gap:6px;align-items:center;font-size:11px;color:var(--ink-soft);margin-top:10px}
+.cal-legend i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
 
-/* ── 熏听池 ── */
-.pool{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(max-width:700px){.pool{grid-template-columns:1fr}}
-.song{
-  display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;
-  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
-}
-.song .no{font-family:ui-monospace,"SF Mono",monospace;font-size:12px;color:var(--ink-soft)}
-.song .name{font-size:14px;font-weight:500}
-.song .dur{font-family:ui-monospace,"SF Mono",monospace;font-size:12px;color:var(--ink-soft);white-space:nowrap}
-.song .track{grid-column:1/-1;height:4px;border-radius:99px;background:var(--paper-2);overflow:hidden;margin-top:2px}
-.song .track i{display:block;height:100%;background:var(--gold);border-radius:99px;width:0;transition:width 1s ease}
-.song.new{border-color:var(--gold);background:linear-gradient(180deg,#FFFAEE,#FFF7E6)}
-.song.new .name::after{content:"新";font-size:10px;color:#fff;background:var(--rust);border-radius:6px;padding:1px 5px;margin-left:8px;vertical-align:1px}
-.pool-empty{
-  border:2px dashed var(--line);border-radius:14px;padding:14px;font-size:13px;color:var(--ink-soft);
-  display:flex;align-items:center;justify-content:center;text-align:center;
-}
-
-/* ── 表格 ── */
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
-table{border-collapse:collapse;width:100%;font-size:13px;min-width:760px}
-th{
-  text-align:left;font-weight:600;font-size:12px;letter-spacing:.06em;color:var(--ink-soft);
-  padding:12px 14px;background:var(--paper-2);border-bottom:1px solid var(--line);white-space:nowrap;
-}
-td{padding:12px 14px;border-bottom:1px solid rgba(216,205,182,.55);vertical-align:top}
-tr:last-child td{border-bottom:none}
-td.date{font-weight:600;white-space:nowrap;font-family:ui-monospace,"SF Mono",monospace;font-size:12.5px}
-td.pending{color:#9a8f7a}
-td .hl{background:rgba(215,160,60,.28);border-radius:3px;padding:0 3px}
-tr.today{background:rgba(215,160,60,.07)}
-
-/* ── 素材库 ── */
-.mat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.ep{
-  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;
-  display:flex;flex-direction:column;gap:2px;position:relative;transition:.2s;
-}
+/* 素材库 */
+.mat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:18px}
+.ep{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;position:relative;transition:.2s}
 .ep:hover{border-color:var(--moss)}
 .ep .ep-no{font-family:ui-monospace,"SF Mono",monospace;font-size:11px;color:var(--ink-soft)}
 .ep .ep-title{font-size:13.5px;font-weight:600}
@@ -183,21 +111,62 @@ tr.today{background:rgba(215,160,60,.07)}
 .ep.watched::after{content:"已看";position:absolute;top:-8px;right:8px;font-size:10px;background:var(--moss);color:#fff;padding:1px 6px;border-radius:6px}
 .ep.next{border-color:var(--gold);border-style:dashed}
 
-/* ── 待验证 ── */
+/* 熏听池 */
+.pool{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+@media(max-width:700px){.pool{grid-template-columns:1fr}}
+.song{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.song .no{font-family:ui-monospace,"SF Mono",monospace;font-size:12px;color:var(--ink-soft)}
+.song .name{font-size:14px;font-weight:500}
+.song .dur{font-family:ui-monospace,"SF Mono",monospace;font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.song .track{grid-column:1/-1;height:4px;border-radius:99px;background:var(--paper-2);overflow:hidden;margin-top:2px}
+.song .track i{display:block;height:100%;background:var(--gold);border-radius:99px;width:0;transition:width 1s ease}
+.song.new{border-color:var(--gold);background:linear-gradient(180deg,#FFFAEE,#FFF7E6)}
+.song.new .name::after{content:"新";font-size:10px;color:#fff;background:var(--rust);border-radius:6px;padding:1px 5px;margin-left:8px;vertical-align:1px}
+
+/* 周节奏 */
+.weeks{display:grid;gap:16px}
+.week-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;
+  display:grid;grid-template-columns:150px 1fr;gap:20px;transition:transform .25s ease}
+.week-card:hover{transform:translateY(-2px)}
+@media(max-width:700px){.week-card{grid-template-columns:1fr;gap:10px}}
+.week-tag .w-num{font-family:"Songti SC",serif;font-size:20px;font-weight:700}
+.week-tag .w-date{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;margin-top:8px;border:1px solid currentColor;letter-spacing:.04em}
+.pill.done{color:var(--moss);background:rgba(62,107,79,.08)}
+.pill.plan{color:var(--sky);background:rgba(108,151,174,.10)}
+.week-body p{font-size:14.5px}
+.week-body .focus{font-weight:600;color:var(--moss)}
+.week-body ul{list-style:none;margin-top:8px;font-size:13.5px;color:var(--ink-soft)}
+.week-body li{padding-left:16px;position:relative}
+.week-body li::before{content:"·";position:absolute;left:2px;color:var(--rust);font-weight:700}
+
+/* 表格 */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:760px}
+th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.06em;color:var(--ink-soft);
+  padding:12px 14px;background:var(--paper-2);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid rgba(216,205,182,.55);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.date{font-weight:600;white-space:nowrap;font-family:ui-monospace,"SF Mono",monospace;font-size:12.5px}
+td.pending{color:#9a8f7a}
+td .hl{background:rgba(215,160,60,.28);border-radius:3px;padding:0 3px}
+tr.today{background:rgba(215,160,60,.07)}
+
+/* 待验证 */
 .todo{display:grid;gap:10px}
-.todo-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-size:14px}
+.todo-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:13px 16px;font-size:14px}
 .todo-item .box{width:16px;height:16px;border:2px solid var(--moss);border-radius:5px;flex:none;margin-top:3px}
 
-footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-size:12px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-size:12px;color:var(--ink-soft);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
-/* 动效 */
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
 <div class="wrap">
-
 <header>
   <div class="stamp">第三周 · 进行中</div>
   <div class="kicker">English · 3岁半 · 家庭启蒙</div>
@@ -205,58 +174,56 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
   <p class="sub">主线 Wow English · 熏听 SSS（9 首 / 24:16）· 绘本动画。判断只看三件事：<strong>Wow 看没看</strong>、<strong>指令有没有反应</strong>、<strong>SSS 有没有听</strong>。</p>
 </header>
 
-<div class="stats reveal">
-  <div class="stat"><div class="num">9<small>/10 首</small></div><div class="lbl">熏听池</div><div class="note">24:16 · 距上限 1 首</div></div>
-  <div class="stat"><div class="num">71<small>分钟</small></div><div class="lbl">Wow 16 集合计</div><div class="note">平均 4.5 分钟 / 集</div></div>
-  <div class="stat"><div class="num">14<small>天</small></div><div class="lbl">已记录（12/04 起）</div><div class="note">第三周第 3 天已执行</div></div>
-</div>
-
 <section class="reveal">
-  <h2><span class="idx">01</span>三周节奏</h2>
-  <p class="hint">主线按周推进：颜色 → 交通工具 → 身体；每天 20–25 分钟，周末只复习 + 户外</p>
-  <div class="weeks">
-    <div class="week-card">
-      <div class="week-tag"><div class="w-num">第一周</div><div class="w-date">12/04 – 12/06</div><span class="pill done">已完成</span></div>
-      <div class="week-body">
-        <p><span class="focus">锚点：故事02「颜色」</span>（原定 01 不感兴趣，12/04 首日即换锚点）</p>
-        <ul>
-          <li>12/04：01 不感兴趣 + 02 感兴趣；后半段自己重看 3 遍</li>
-          <li>12/05：03 花园1 + 《好饿的毛毛虫》</li>
-          <li>12/06：04 花园2 ×3 遍 + 复习 02/03；主动问「window 是什么」</li>
-        </ul>
-      </div>
-    </div>
-    <div class="week-card">
-      <div class="week-tag"><div class="w-num">第二周</div><div class="w-date">12/07 – 12/13</div><span class="pill done">已完成</span></div>
-      <div class="week-body">
-        <p><span class="focus">主题线：交通工具</span>（Wow 05/06 + SSS 10 Little Airplanes 对齐）</p>
-        <ul>
-          <li>12/07：05 玩具1；18:30 定时自动播放首次跑通</li>
-          <li>12/08–12/10：06 玩具2 ×2 + 绘本线引入（毛毛虫 / Bear / 红气球）</li>
-          <li>12/11–12/13：<strong>家长出差三天</strong>，Wow 空档，熏听照常自动播</li>
-        </ul>
-      </div>
-    </div>
-    <div class="week-card">
-      <div class="week-tag"><div class="w-num">第三周</div><div class="w-date">12/14 – 12/20</div><span class="pill plan">进行中</span></div>
-      <div class="week-body">
-        <p><span class="focus">主线：故事07 身体1 + 08 身体2</span>（字幕关，只做 3 个示范）</p>
-        <ul>
-          <li>12/14 ✅：02 颜色（复习）+ 07 身体1（新 1 遍）+ Five Little Ducks + Five Little Pumpkins</li>
-          <li>12/15 ✅：07 身体1 ×1 + 02 颜色 ×1；Five Little Pumpkins；绘本 毛毛虫 + Brown Bear</li>
-          <li>12/16 ✅：08 身体2 ×1 + 04 花园2 ×1；Five Little Pumpkins；绘本 毛毛虫 + Go Away</li>
-          <li>12/17：08 第 2 遍 + 绘本 1 本；12/18：07 复习 + 08 第 3 遍（试静音）</li>
-          <li>12/19：绘本 1 本 + 户外 ≥2h；12/20：复盘 + <strong>20:00 老歌回访日</strong>（首次）</li>
-        </ul>
-      </div>
-    </div>
+  <h2><span class="idx">01</span>统计</h2>
+  <div class="stats">
+    <div class="stat"><div class="num">13<small>天</small></div><div class="lbl">已记录（12/04 起）</div><div class="note">第三周第 3 天</div></div>
+    <div class="stat"><div class="num">37<small>遍</small></div><div class="lbl">视频动画累计</div><div class="note">Wow 8/16 集 · 绘本 4 本</div></div>
+    <div class="stat"><div class="num">501<small>分钟</small></div><div class="lbl">熏听累计</div><div class="note">日均 50 分钟 · 12/07 起</div></div>
+    <div class="stat"><div class="num">9<small>/10 首</small></div><div class="lbl">熏听池</div><div class="note">24:16 · 距上限 1 首</div></div>
   </div>
 </section>
 
 <section class="reveal">
-  <h2><span class="idx">02</span>熏听池</h2>
-  <p class="hint">`~/Movies/英语课程/sss熏听` · 18:30 自动播 45 分钟 · 规则：进一首移一首</p>
-  <div class="pool">
+  <h2><span class="idx">02</span>分项统计</h2>
+  <div class="tabbar">
+    <button class="tabbtn active" data-tab="video">视频动画</button>
+    <button class="tabbtn" data-tab="listen">熏听</button>
+  </div>
+  <div class="tabmeta" id="tabmeta"></div>
+  <div class="dims">
+    <button class="dimbtn active" data-dim="year">年</button>
+    <button class="dimbtn" data-dim="month">月</button>
+    <button class="dimbtn" data-dim="week">周</button>
+    <button class="dimbtn" data-dim="cal">日历图</button>
+  </div>
+  <div class="chart-card">
+    <div id="chart"></div>
+    <div class="chart-note" id="chartnote"></div>
+  </div>
+
+  <div id="panel-video">
+    <div class="mat-grid">
+    <div class="ep watched"><span class="ep-no">01</span><span class="ep-title">你好，我们开始吧</span><span class="ep-meta"><span>3:55</span><span>已看</span></span></div>
+    <div class="ep watched"><span class="ep-no">02</span><span class="ep-title">颜色</span><span class="ep-meta"><span>3:52</span><span>已看</span></span></div>
+    <div class="ep watched"><span class="ep-no">03</span><span class="ep-title">花园1</span><span class="ep-meta"><span>4:46</span><span>已看</span></span></div>
+    <div class="ep watched"><span class="ep-no">04</span><span class="ep-title">花园2</span><span class="ep-meta"><span>4:51</span><span>已看</span></span></div>
+    <div class="ep watched"><span class="ep-no">05</span><span class="ep-title">玩具1</span><span class="ep-meta"><span>3:53</span><span>已看</span></span></div>
+    <div class="ep watched"><span class="ep-no">06</span><span class="ep-title">玩具2</span><span class="ep-meta"><span>5:06</span><span>已看</span></span></div>
+    <div class="ep watched"><span class="ep-no">07</span><span class="ep-title">身体1</span><span class="ep-meta"><span>4:28</span><span>已看</span></span></div>
+    <div class="ep watched"><span class="ep-no">08</span><span class="ep-title">身体2</span><span class="ep-meta"><span>4:13</span><span>已看</span></span></div>
+    <div class="ep next"><span class="ep-no">09</span><span class="ep-title">食物1</span><span class="ep-meta"><span>4:44</span><span>下一集</span></span></div>
+    <div class="ep"><span class="ep-no">10</span><span class="ep-title">食物2</span><span class="ep-meta"><span>4:00</span><span></span></span></div>
+    <div class="ep"><span class="ep-no">11</span><span class="ep-title">昆虫（上）</span><span class="ep-meta"><span>4:53</span><span></span></span></div>
+    <div class="ep"><span class="ep-no">12</span><span class="ep-title">昆虫（下）</span><span class="ep-meta"><span>4:19</span><span></span></span></div>
+    <div class="ep"><span class="ep-no">13</span><span class="ep-title">感受（上）</span><span class="ep-meta"><span>3:33</span><span></span></span></div>
+    <div class="ep"><span class="ep-no">14</span><span class="ep-title">感受（下）</span><span class="ep-meta"><span>4:47</span><span></span></span></div>
+    <div class="ep"><span class="ep-no">15</span><span class="ep-title">衣服（上）</span><span class="ep-meta"><span>5:14</span><span></span></span></div>
+    <div class="ep"><span class="ep-no">16</span><span class="ep-title">衣服（下）</span><span class="ep-meta"><span>4:33</span><span></span></span></div>
+    </div>
+  </div>
+  <div id="panel-listen" style="display:none">
+    <div class="pool">
     <div class="song"><span class="no">00</span><span class="name">The Wheels On The Bus</span><span class="dur">2:37</span><div class="track"><i data-w="157"></i></div></div>
     <div class="song"><span class="no">01</span><span class="name">Five Little Ducks</span><span class="dur">2:53</span><div class="track"><i data-w="173"></i></div></div>
     <div class="song"><span class="no">02</span><span class="name">Walking In The Jungle</span><span class="dur">3:24</span><div class="track"><i data-w="204"></i></div></div>
@@ -266,54 +233,51 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
     <div class="song"><span class="no">06</span><span class="name">Old MacDonald</span><span class="dur">3:29</span><div class="track"><i data-w="209"></i></div></div>
     <div class="song"><span class="no">07</span><span class="name">10 Little Airplanes</span><span class="dur">2:06</span><div class="track"><i data-w="126"></i></div></div>
     <div class="song new"><span class="no">08</span><span class="name">Five Little Pumpkins</span><span class="dur">3:19</span><div class="track"><i data-w="199"></i></div></div>
-    <div class="pool-empty">第 10 席 · 留给 Five Little Monkeys（12/15 看后入池）</div>
+    </div>
   </div>
 </section>
 
 <section class="reveal">
-  <h2><span class="idx">03</span>素材库 · Wow English 16 集</h2>
-  <p class="hint">本地 `~/Desktop/Wow English 故事集` · 合计 71.2 分钟 · 平均 4.5 分钟 / 集</p>
-  <div class="mat-grid">
-    <div class="ep watched"><span class="ep-no">01</span><span class="ep-title">你好，我们开始吧</span><span class="ep-meta"><span>3:55</span><span>已看</span></span></div>
-    <div class="ep watched"><span class="ep-no">02</span><span class="ep-title">颜色</span><span class="ep-meta"><span>3:52</span><span>已看</span></span></div>
-    <div class="ep watched"><span class="ep-no">03</span><span class="ep-title">花园1</span><span class="ep-meta"><span>4:46</span><span>已看</span></span></div>
-    <div class="ep watched"><span class="ep-no">04</span><span class="ep-title">花园2</span><span class="ep-meta"><span>4:51</span><span>已看</span></span></div>
-    <div class="ep watched"><span class="ep-no">05</span><span class="ep-title">玩具1</span><span class="ep-meta"><span>3:53</span><span>已看</span></span></div>
-    <div class="ep watched"><span class="ep-no">06</span><span class="ep-title">玩具2</span><span class="ep-meta"><span>5:06</span><span>已看</span></span></div>
-    <div class="ep watched"><span class="ep-no">07</span><span class="ep-title">身体1</span><span class="ep-meta"><span>4:28</span><span>已看</span></span></div>
-    <div class="ep next"><span class="ep-no">08</span><span class="ep-title">身体2</span><span class="ep-meta"><span>4:13</span><span>下一集</span></span></div>
-    <div class="ep"><span class="ep-no">09</span><span class="ep-title">食物1</span><span class="ep-meta"><span>4:44</span><span></span></span></div>
-    <div class="ep"><span class="ep-no">10</span><span class="ep-title">食物2</span><span class="ep-meta"><span>4:00</span><span></span></span></div>
-    <div class="ep"><span class="ep-no">11</span><span class="ep-title">昆虫（上）</span><span class="ep-meta"><span>4:53</span><span></span></span></div>
-    <div class="ep"><span class="ep-no">12</span><span class="ep-title">昆虫（下）</span><span class="ep-meta"><span>4:19</span><span></span></span></div>
-    <div class="ep"><span class="ep-no">13</span><span class="ep-title">感受（上）</span><span class="ep-meta"><span>3:33</span><span></span></span></div>
-    <div class="ep"><span class="ep-no">14</span><span class="ep-title">感受（下）</span><span class="ep-meta"><span>4:47</span><span></span></span></div>
-    <div class="ep"><span class="ep-no">15</span><span class="ep-title">衣服（上）</span><span class="ep-meta"><span>5:14</span><span></span></span></div>
-    <div class="ep"><span class="ep-no">16</span><span class="ep-title">衣服（下）</span><span class="ep-meta"><span>4:33</span><span></span></span></div>
+  <h2><span class="idx">03</span>三周节奏</h2>
+  <div class="weeks">
+    <div class="week-card"><div class="week-tag"><div class="w-num">第一周</div><div class="w-date">12/04 – 12/06</div><span class="pill done">已完成</span></div>
+      <div class="week-body"><p><span class="focus">锚点：故事02「颜色」</span></p><ul>
+        <li>12/04：01 不感兴趣 + 02 感兴趣；后半段自己重看 3 遍</li>
+        <li>12/05：03 花园1 + 《好饿的毛毛虫》</li>
+        <li>12/06：04 花园2 ×3 遍 + 复习 02/03；主动问「window 是什么」</li></ul></div></div>
+    <div class="week-card"><div class="week-tag"><div class="w-num">第二周</div><div class="w-date">12/07 – 12/13</div><span class="pill done">已完成</span></div>
+      <div class="week-body"><p><span class="focus">主题线：交通工具</span></p><ul>
+        <li>12/07：05 玩具1；18:30 定时自动播放首次跑通</li>
+        <li>12/08–12/10：06 玩具2 ×2 + 绘本线引入</li>
+        <li>12/11–12/13：家长出差三天，Wow 空档，熏听照常自动播</li></ul></div></div>
+    <div class="week-card"><div class="week-tag"><div class="w-num">第三周</div><div class="w-date">12/14 – 12/20</div><span class="pill plan">进行中</span></div>
+      <div class="week-body"><p><span class="focus">主线：故事07 身体1 + 08 身体2</span></p><ul>
+        <li>12/14 ✅：02 颜色 + 07 身体1；Five Little Ducks + Five Little Pumpkins</li>
+        <li>12/15 ✅：07 身体1 + 02 颜色；Five Little Pumpkins；绘本 毛毛虫 + Brown Bear</li>
+        <li>12/16 ✅：08 身体2 + 04 花园2；Five Little Pumpkins；绘本 毛毛虫 + Go Away</li>
+        <li>12/17：08 第 2 遍 + 绘本 1 本；12/18：07 复习 + 08 第 3 遍</li></ul></div></div>
   </div>
 </section>
 
 <section class="reveal">
   <h2><span class="idx">04</span>执行记录</h2>
-  <p class="hint">每天一行，家长回复 → 追加；「待记录」等第二天补</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>日期</th><th>Wow（内容 / 遍数）</th><th>指令反应</th><th>SSS</th><th>备注</th></tr></thead>
-      <tbody>
-        <tr><td class="date">12/04 五</td><td>01 ×1（不感兴趣）+ 02 ×1（感兴趣）；02 后半段自己重看 3 遍</td><td class="pending">待记录</td><td>Five Little Ducks、The Wheels On The Bus</td><td><span class="hl">热点：降落伞掉进河里</span>（自看 3 遍）</td></tr>
-        <tr><td class="date">12/05 六</td><td>03 花园1 ×1 +《好饿的毛毛虫》绘本视频</td><td class="pending">待记录</td><td class="pending">未听</td><td>白天看，约 25 min（略超 20 min 红线）</td></tr>
-        <tr><td class="date">12/06 日</td><td>04 花园2 ×3 + 复习 02、03</td><td>02 颜色词能记住；03 的 window 主动问妈妈</td><td class="pending">未记录</td><td><span class="hl">主动提问＝意义绑定启动</span></td></tr>
-        <tr><td class="date">12/07 一</td><td>05 玩具1（遍数未记）</td><td class="pending">待记录</td><td>10 Little Airplanes（入池第 8 首）</td><td>18:30 定时自动播首次跑通；19:02 补播 30 min</td></tr>
-        <tr><td class="date">12/08 二</td><td>05 第 2 遍 + 04 复习</td><td class="pending">待记录</td><td class="pending">无新歌</td><td>新增 B 站凯迪克绘本动画合集，毛毛虫</td></tr>
-        <tr><td class="date">12/09 三</td><td>06 玩具2 ×2（约 10 min）</td><td class="pending">待记录</td><td>18:30 自动播</td><td>绘本 3 本各 1 遍；红气球反应平淡；一晚切 4 个素材</td></tr>
-        <tr><td class="date">12/10 四</td><td>06 ×2 + 05 ×1 + 02 ×1（约 20 min）</td><td class="pending">待记录</td><td>18:30 起 45 min 自动播</td><td>绘本：毛毛虫、Brown Bear（2.4 min）</td></tr>
-        <tr><td class="date">12/11–13</td><td class="pending">家长出差 · Wow 空档</td><td class="pending">—</td><td>照常自动播 45 min/天</td><td>不追进度、不补看</td></tr>
-        <tr><td class="date">12/14 一</td><td><strong>02 颜色（复习）+ 07 身体1（新，1 遍）</strong></td><td class="pending">待记录</td><td>Five Little Ducks + Five Little Pumpkins（新入池 08）</td><td>今晚 4 个素材；19:30–19:50 补播 20 min</td></tr>
-        <tr><td class="date">12/15 二</td><td><strong>07 身体1 ×1 + 02 颜色 ×1</strong></td><td class="pending">待记录</td><td>Five Little Pumpkins（池内 08）×1</td><td>绘本动画：<span class="hl">毛毛虫 ×1、Brown Bear ×1</span>；Five Little Monkeys 未看</td></tr>
-        <tr class="today"><td class="date">12/16 三</td><td><strong>08 身体2 ×1 + 04 花园2 ×1</strong></td><td class="pending">待记录</td><td>Five Little Pumpkins（池内 08）×1</td><td>绘本动画：<span class="hl">毛毛虫 ×1、Go Away ×1</span></td></tr>
-      </tbody>
-    </table>
-  </div>
+  <p class="hint">每天一行，家长回复 → 追加</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>日期</th><th>视频动画</th><th>熏听</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td class="date">12/04 五</td><td>01 ×1 + 02 ×4（含自看 3 遍）</td><td>Five Little Ducks、The Wheels On The Bus</td><td>热点：降落伞掉进河里</td></tr>
+      <tr><td class="date">12/05 六</td><td>03 花园1 ×1 +《好饿的毛毛虫》</td><td class="pending">未听</td><td>白天看，约 25 min</td></tr>
+      <tr><td class="date">12/06 日</td><td>04 花园2 ×3 + 复习 02、03</td><td class="pending">未记录</td><td>主动提问＝意义绑定启动</td></tr>
+      <tr><td class="date">12/07 一</td><td>05 玩具1</td><td>10 Little Airplanes（入池第 8 首）</td><td>18:30 定时自动播首次跑通</td></tr>
+      <tr><td class="date">12/08 二</td><td>05 第 2 遍 + 04 复习</td><td class="pending">无新歌</td><td>新增 B 站凯迪克绘本动画，毛毛虫</td></tr>
+      <tr><td class="date">12/09 三</td><td>06 玩具2 ×2</td><td>18:30 自动播</td><td>绘本 3 本各 1 遍：毛毛虫、Bear、红气球</td></tr>
+      <tr><td class="date">12/10 四</td><td>06 ×2 + 05 ×1 + 02 ×1</td><td>18:30 起 45 min 自动播</td><td>绘本：毛毛虫、Brown Bear</td></tr>
+      <tr><td class="date">12/11–13</td><td class="pending">家长出差 · 空档</td><td>照常自动播 45 min/天</td><td>不追进度、不补看</td></tr>
+      <tr><td class="date">12/14 一</td><td>02 颜色 + 07 身体1 ×1</td><td>Five Little Ducks + Five Little Pumpkins</td><td>19:30–19:50 补播 20 min</td></tr>
+      <tr><td class="date">12/15 二</td><td>07 身体1 ×1 + 02 颜色 ×1</td><td>Five Little Pumpkins ×1</td><td>绘本：毛毛虫、Brown Bear</td></tr>
+      <tr class="today"><td class="date">12/16 三</td><td>08 身体2 ×1 + 04 花园2 ×1</td><td>Five Little Pumpkins ×1</td><td>绘本：毛毛虫、Go Away</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section class="reveal">
@@ -327,28 +291,126 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
 </section>
 
 <footer>
-  <span>数据来源：~/.hermes/notes/kids-english-ledger.md（仅记录家长反馈）</span>
+  <span>数据来源：~/.hermes/notes/kids-english-ledger.md（仅记录家长反馈）+ 熏听播放日志</span>
   <span>更新于 2026-12-17 · 由 Hermes 生成</span>
 </footer>
 </div>
 
 <script>
-// 进入视口时揭示
-const io = new IntersectionObserver((es) => {
-  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+const DAYS = [{"d": "2026-12-04", "c": 5, "s": 1163, "l": 0}, {"d": "2026-12-05", "c": 2, "s": 586, "l": 0}, {"d": "2026-12-06", "c": 5, "s": 1391, "l": 0}, {"d": "2026-12-07", "c": 1, "s": 233, "l": 3780}, {"d": "2026-12-08", "c": 3, "s": 824, "l": 3000}, {"d": "2026-12-09", "c": 5, "s": 1356, "l": 1800}, {"d": "2026-12-10", "c": 6, "s": 1521, "l": 2700}, {"d": "2026-12-11", "c": 0, "s": 0, "l": 2700}, {"d": "2026-12-12", "c": 0, "s": 0, "l": 2700}, {"d": "2026-12-13", "c": 0, "s": 0, "l": 2857}, {"d": "2026-12-14", "c": 2, "s": 500, "l": 3900}, {"d": "2026-12-15", "c": 4, "s": 944, "l": 2700}, {"d": "2026-12-16", "c": 4, "s": 1144, "l": 3900}];
+const WEEKS = [
+  {k:"第1周", a:"2026-12-04", b:"2026-12-06"},
+  {k:"第2周", a:"2026-12-07", b:"2026-12-13"},
+  {k:"第3周", a:"2026-12-14", b:"2026-12-20"}
+];
+let state = {tab:"video", dim:"year"};
+const fmt = (n) => Math.round(n*10)/10;
 
-// 柱状图
-const drawBars = () => {
-  document.querySelectorAll('.bars').forEach(box => {
-    const mx = Math.max(...[...box.querySelectorAll('.bar')].map(b => +b.dataset.min)) * 1.15 || 1;
-    box.querySelectorAll('.bar').forEach((b, i) => {
-      const v = +b.dataset.min;
-      setTimeout(() => { b.style.height = (v / mx * 100) + '%'; }, i * 70);
+function valOf(day, tab) {
+  return tab === "video" ? day.c : day.l / 60;
+}
+function fmtV(day, tab) {
+  const v = valOf(day, tab);
+  if (tab === "video") return Math.round(v) + "遍";
+  return Math.round(v) + "分钟";
+}
+function groupByDim(dim, tab) {
+  const map = new Map();
+  if (dim === "year") {
+    DAYS.forEach(d => {
+      const y = d.d.slice(0,4);
+      map.set(y, (map.get(y)||0) + valOf(d, tab));
     });
+    return {labels:[...map.keys()], values:[...map.values()]};
+  }
+  if (dim === "month") {
+    DAYS.forEach(d => {
+      const m = d.d.slice(0,7);
+      map.set(m, (map.get(m)||0) + valOf(d, tab));
+    });
+    return {labels:[...map.keys()].map(m => m.slice(5) + "月"), values:[...map.values()]};
+  }
+  // week
+  WEEKS.forEach(w => {
+    let s = 0;
+    DAYS.forEach(d => { if (d.d >= w.a && d.d <= w.b) s += valOf(d, tab); });
+    map.set(w.k, s);
   });
-};
+  return {labels:[...map.keys()], values:[...map.values()]};
+}
+
+function renderBars(labels, values, tab) {
+  if (!values.length) return '<div class="chart-empty">暂无数据</div>';
+  const max = Math.max(...values) * 1.15 || 1;
+  let h = '<div class="bars">';
+  labels.forEach((lb, i) => {
+    const v = values[i];
+    const pct = Math.max(4, v / max * 100);
+    h += '<div class="bar-col"><div class="bar-wrapper">'
+       + '<div class="val">' + (tab === "video" ? Math.round(v) + "遍" : Math.round(v*10)/10 + "分") + '</div>'
+       + '<div class="bar" style="height:' + pct + '%"></div></div>'
+       + '<div class="day">' + lb + '</div></div>';
+  });
+  h += '</div>';
+  return h;
+}
+
+function renderCal(tab) {
+  // 2026 年 12 月
+  const y = 2026, m = 12;
+  const first = new Date(y, m-1, 1);
+  const daysIn = new Date(y, m, 0).getDate();
+  const startDow = (first.getDay() + 6) % 7; // 周一=0
+  const vals = {};
+  DAYS.forEach(d => { if (d.d.startsWith("2026-12")) vals[d.d.slice(8)] = valOf(d, tab); });
+  const maxv = Math.max(...Object.values(vals), 1);
+  let h = '<div class="cal">';
+  ["一","二","三","四","五","六","日"].forEach(x => h += '<div class="cw">' + x + '</div>');
+  for (let i = 0; i < startDow; i++) h += '<div class="cell out"></div>';
+  for (let day = 1; day <= daysIn; day++) {
+    const v = vals[day] || 0;
+    let lv = '';
+    if (v > 0) {
+      const r = v / maxv;
+      lv = r > .75 ? ' lv4' : r > .5 ? ' lv3' : r > .25 ? ' lv2' : ' lv1';
+    }
+    h += '<div class="cell' + lv + '"><span class="d">' + day + '</span>'
+       + '<span class="v">' + (v ? (tab==="video" ? Math.round(v) : Math.round(v)) : '') + '</span></div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function render() {
+  const tab = state.tab, dim = state.dim;
+  document.body.classList.toggle("listen", tab === "listen");
+  document.querySelectorAll(".tabbtn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".dimbtn").forEach(b => b.classList.toggle("active", b.dataset.dim === dim));
+  document.getElementById("panel-video").style.display = tab === "video" ? "" : "none";
+  document.getElementById("panel-listen").style.display = tab === "listen" ? "" : "none";
+
+  const vt = DAYS.reduce((s,d)=>s+d.c,0);
+  const vmin = DAYS.reduce((s,d)=>s+d.s,0);
+  const lt = DAYS.reduce((s,d)=>s+d.l,0);
+  document.getElementById("tabmeta").innerHTML = tab === "video"
+    ? '累计 <b>' + vt + ' 遍</b> · 约 <b>' + Math.round(vmin/60) + ' 分钟</b> · Wow 已看 8/16 集 · 绘本 4 本'
+    : '累计 <b>' + Math.round(lt/60) + ' 分钟</b>（' + fmt(lt/3600) + ' 小时）· 日均 <b>' + Math.round(lt/60/10) + ' 分钟</b> · 池 9 首';
+
+  const chart = document.getElementById("chart");
+  if (dim === "cal") {
+    chart.innerHTML = renderCal(tab);
+    document.getElementById("chartnote").textContent = "2026 年 12 月 · 每格 = 当天" + (tab === "video" ? "观看遍数" : "熏听分钟") + "（颜色越深越多）";
+  } else {
+    const g = groupByDim(dim, tab);
+    chart.innerHTML = renderBars(g.labels, g.values, tab);
+    document.getElementById("chartnote").textContent =
+      dim === "year" ? "按年汇总" : dim === "month" ? "按月汇总" : "按周汇总（第 1 周 12/04 起）";
+  }
+}
+
+document.querySelectorAll(".tabbtn").forEach(b => b.onclick = () => { state.tab = b.dataset.tab; render(); });
+document.querySelectorAll(".dimbtn").forEach(b => b.onclick = () => { state.dim = b.dataset.dim; render(); });
+render();
 
 // 歌曲条
 const drawTracks = () => {
@@ -359,10 +421,11 @@ const drawTracks = () => {
   });
 };
 
-const startOnce = () => {
-  requestAnimationFrame(() => { drawBars(); drawTracks(); });
-};
-window.addEventListener('load', startOnce);
+const io = new IntersectionObserver((es) => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+window.addEventListener('load', () => { drawTracks(); });
 </script>
 </body>
 </html>
