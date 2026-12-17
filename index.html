@@ -110,15 +110,15 @@ body.listen .cal .cell.lv4{background:var(--sky);border-color:var(--sky);color:#
 
 /* 素材库 */
 .mat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:18px}
-.ep{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;position:relative;transition:.2s}
-.ep:hover{border-color:var(--moss)}
+.ep{background:var(--card);border:none;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;position:relative;transition:.2s;box-shadow:0 1px 0 rgba(30,42,38,.06)}
+.ep:hover{box-shadow:0 6px 14px -10px rgba(30,42,38,.45)}
 .ep .ep-no{font-family:ui-monospace,"SF Mono",monospace;font-size:11px;color:var(--ink-soft)}
 .ep .ep-title{font-size:13.5px;font-weight:600}
 .ep .ep-tag{font-size:10px;color:var(--sky);font-weight:600;letter-spacing:.03em}
 .ep .ep-meta{font-size:11.5px;color:var(--ink-soft);display:flex;justify-content:space-between}
-.ep.watched{border-color:var(--moss);background:linear-gradient(180deg,#F6FBF4,#FFFDF7)}
+.ep.watched{background:linear-gradient(180deg,#F1F8EF,#FFFDF7)}
 .ep.watched::after{content:"已看";position:absolute;top:-8px;right:8px;font-size:10px;background:var(--moss);color:#fff;padding:1px 6px;border-radius:6px}
-.ep.next{border-color:var(--gold);border-style:dashed}
+.ep.next{background:linear-gradient(180deg,#FEF6E4,#FFFDF7);box-shadow:inset 0 0 0 1px var(--gold)}
 .ep .ep-count{position:absolute;right:10px;bottom:8px;font-family:ui-monospace,"SF Mono",monospace;font-size:11px;font-weight:700;color:var(--rust)}
 
 .ep .ep-words{font-size:10px;line-height:1.3;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:3px;margin-top:2px}
@@ -342,7 +342,7 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
 
 <footer>
   <span>数据来源：~/.hermes/notes/kids-english-ledger.md（仅记录家长反馈）+ 熏听播放日志</span>
-  <span>更新于 2026-12-17 · v6 · 由 Hermes 生成</span>
+  <span>更新于 2026-12-17 · v7 · 由 Hermes 生成</span>
 </footer>
 </div>
 
