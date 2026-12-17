@@ -343,7 +343,7 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
 
 <footer>
   <span>数据来源：~/.hermes/notes/kids-english-ledger.md（仅记录家长反馈）+ 熏听播放日志</span>
-  <span>更新于 2026-12-17 · v18 · 由 Hermes 生成</span>
+  <span>更新于 2026-12-17 · v19 · 由 Hermes 生成</span>
 </footer>
 </div>
 
@@ -497,17 +497,27 @@ window.addEventListener('load', () => { drawTracks(); });
 
 <script>
 (function(){
-  var VKEY = "vocab300-v1";
-  var ov = {};
-  try { ov = JSON.parse(localStorage.getItem(VKEY) || "{}"); } catch(e) {}
-  document.querySelectorAll(".wchip").forEach(function(ch){
-    var w = ch.dataset.w;
-    if (w in ov) ch.classList.toggle("learned", !!ov[w]);
+  var BIN = "https://jsonstorage.com/jJCHsKIHjzMsRL";
+  var KEY = "u1xfk3_WvaLE_nmFXWkkuT6cOtOBEs-n";
+  var LKEY = "vocab300-v2";
+  var learned = null;
+  var allChips = document.querySelectorAll(".wchip");
+  function apply(arr){
+    learned = new Set(arr);
+    allChips.forEach(function(ch){ ch.classList.toggle("learned", learned.has(ch.dataset.w)); });
+    vocUpdate();
+  }
+  function save(){
+    var arr = Array.from(learned);
+    try { localStorage.setItem(LKEY, JSON.stringify(arr)); } catch(e){}
+    fetch(BIN, {method:"PUT", headers:{"Content-Type":"application/json","X-Bin-Key":KEY}, body: JSON.stringify({learned: arr})}).catch(function(){});
+  }
+  allChips.forEach(function(ch){
     ch.addEventListener("click", function(){
-      ch.classList.toggle("learned");
-      ov[w] = ch.classList.contains("learned");
-      try { localStorage.setItem(VKEY, JSON.stringify(ov)); } catch(e) {}
-      vocUpdate();
+      if (!learned) { learned = new Set(); allChips.forEach(function(c){ if (c.classList.contains("learned")) learned.add(c.dataset.w); }); }
+      if (ch.classList.contains("learned")) { ch.classList.remove("learned"); learned.delete(ch.dataset.w); }
+      else { ch.classList.add("learned"); learned.add(ch.dataset.w); }
+      vocUpdate(); save();
     });
   });
   function vocUpdate(){
@@ -528,6 +538,10 @@ window.addEventListener('load', () => { drawTracks(); });
     var e5 = document.getElementById("vlearned"); if (e5) e5.textContent = got;
     var pr = document.querySelector(".wprog i"); if (pr) pr.style.width = pct + "%";
   }
+  try { var loc = JSON.parse(localStorage.getItem(LKEY) || "null"); if (loc) apply(loc); } catch(e){}
+  fetch(BIN, {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
+    if (d && Array.isArray(d.learned)) apply(d.learned);
+  }).catch(function(){});
   vocUpdate();
 })();
 </script>
