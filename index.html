@@ -87,7 +87,7 @@ body.listen .bar{background:linear-gradient(180deg,var(--sky),#4f7b92)}
 /* 日历图 */
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .cal .cw{font-size:11px;color:var(--ink-soft);text-align:center;padding-bottom:2px}
-.cal .cell{min-height:92px;border-radius:8px;border:1px solid var(--line);background:var(--paper-2);
+.cal .cell{min-height:64px;border-radius:8px;border:1px solid var(--line);background:var(--paper-2);
   display:flex;flex-direction:column;gap:3px;padding:5px 6px;font-size:10px;color:var(--ink-soft);overflow:hidden}
 .cal .cell .ct{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
 .cal .cell .d{font-family:ui-monospace,"SF Mono",monospace;font-size:11px;font-weight:600}
@@ -95,7 +95,7 @@ body.listen .bar{background:linear-gradient(180deg,var(--sky),#4f7b92)}
 .cal .cell.lv2 .mins,.cal .cell.lv3 .mins,.cal .cell.lv4 .mins{color:#fff}
 .cal .cell .cn{font-size:10px;line-height:1.32;overflow-wrap:break-word;
   display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-@media(max-width:640px){.cal .cell{min-height:44px}.cal .cell .cn{display:none}}
+@media(max-width:640px){.cal .cell{min-height:40px}}
 .cal .cell.lv1{background:rgba(62,107,79,.14);border-color:rgba(62,107,79,.3);color:var(--ink)}
 .cal .cell.lv2{background:rgba(62,107,79,.32);border-color:rgba(62,107,79,.45);color:#fff}
 .cal .cell.lv3{background:rgba(62,107,79,.58);border-color:rgba(62,107,79,.7);color:#fff}
@@ -195,7 +195,7 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
   <h2><span class="idx">01</span>统计</h2>
   <div class="stats">
     <div class="stat"><div class="num">13<small>天</small></div><div class="lbl">已记录（12/04 起）</div><div class="note">第三周第 3 天</div></div>
-    <div class="stat"><div class="num">37<small>遍</small></div><div class="lbl">视频动画累计</div><div class="note">Wow 8/16 集 · 绘本 4 本</div></div>
+    <div class="stat"><div class="num">161<small>分钟</small></div><div class="lbl">视频动画累计</div><div class="note">37 遍 · Wow 8/16 集 · 绘本 4 本</div></div>
     <div class="stat"><div class="num">499<small>分钟</small></div><div class="lbl">熏听累计</div><div class="note">日均 50 分钟 · 12/07 起</div></div>
     <div class="stat"><div class="num">9<small>/10 首</small></div><div class="lbl">熏听池</div><div class="note">24:16 · 距上限 1 首</div></div>
   </div>
@@ -332,7 +332,7 @@ let state = {tab:"video", dim:"year"};
 const fmt = (n) => Math.round(n*10)/10;
 
 function valOf(day, tab) {
-  return tab === "video" ? day.c : day.l / 60;
+  return tab === "video" ? day.s / 60 : day.l / 60;
 }
 function fmtV(day, tab) {
   const v = valOf(day, tab);
@@ -372,7 +372,7 @@ function renderBars(labels, values, tab) {
     const v = values[i];
     const pct = Math.max(4, v / max * 100);
     h += '<div class="bar-col"><div class="bar-wrapper">'
-       + '<div class="val">' + (tab === "video" ? Math.round(v) + "遍" : Math.round(v*10)/10 + "分") + '</div>'
+       + '<div class="val">' + (Math.round(v*10)/10) + '分</div>'
        + '<div class="bar" style="height:' + pct + '%"></div></div>'
        + '<div class="day">' + lb + '</div></div>';
   });
@@ -406,8 +406,7 @@ function renderCal(tab) {
       lv = r > .75 ? ' lv4' : r > .5 ? ' lv3' : r > .25 ? ' lv2' : ' lv1';
     }
     h += '<div class="cell' + lv + '"><div class="ct"><span class="d">' + day + '</span>'
-       + (v ? '<span class="mins">' + mins[key] + '分</span>' : '') + '</div>'
-       + (v ? '<div class="cn">' + infos[key] + '</div>' : '') + '</div>';
+       + (v ? '<span class="mins">' + mins[key] + '分</span>' : '') + '</div></div>';
   }
   h += '</div>';
   return h;
@@ -425,13 +424,13 @@ function render() {
   const vmin = DAYS.reduce((s,d)=>s+d.s,0);
   const lt = DAYS.reduce((s,d)=>s+d.l,0);
   document.getElementById("tabmeta").innerHTML = tab === "video"
-    ? '累计 <b>' + vt + ' 遍</b> · 约 <b>' + Math.round(vmin/60) + ' 分钟</b> · Wow 已看 8/16 集 · 绘本 4 本'
+    ? '累计 <b>' + Math.round(vmin/60) + ' 分钟</b> · ' + vt + ' 遍 · Wow 已看 8/16 集 · 绘本 4 本'
     : '累计 <b>' + Math.round(lt/60) + ' 分钟</b>（' + fmt(lt/3600) + ' 小时）· 日均 <b>' + Math.round(lt/60/10) + ' 分钟</b> · 池 9 首';
 
   const chart = document.getElementById("chart");
   if (dim === "cal") {
     chart.innerHTML = renderCal(tab);
-    document.getElementById("chartnote").textContent = "2026 年 12 月 · 每格 = 当天学习内容与时长（颜色越深越多）";
+    document.getElementById("chartnote").textContent = "2026 年 12 月 · 每格 = 当天时长（颜色越深越多）";
   } else {
     const g = groupByDim(dim, tab);
     chart.innerHTML = renderBars(g.labels, g.values, tab);
