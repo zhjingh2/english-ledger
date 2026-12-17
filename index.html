@@ -114,6 +114,7 @@ body.listen .cal .cell.lv4{background:var(--sky);border-color:var(--sky);color:#
 .ep:hover{border-color:var(--moss)}
 .ep .ep-no{font-family:ui-monospace,"SF Mono",monospace;font-size:11px;color:var(--ink-soft)}
 .ep .ep-title{font-size:13.5px;font-weight:600}
+.ep .ep-tag{font-size:10px;color:var(--sky);font-weight:600;letter-spacing:.03em}
 .ep .ep-meta{font-size:11.5px;color:var(--ink-soft);display:flex;justify-content:space-between}
 .ep.watched{border-color:var(--moss);background:linear-gradient(180deg,#F6FBF4,#FFFDF7)}
 .ep.watched::after{content:"已看";position:absolute;top:-8px;right:8px;font-size:10px;background:var(--moss);color:#fff;padding:1px 6px;border-radius:6px}
@@ -195,7 +196,7 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
   <h2><span class="idx">01</span>统计</h2>
   <div class="stats">
     <div class="stat"><div class="num">13<small>天</small></div><div class="lbl">已记录（12/04 起）</div><div class="note">第三周第 3 天</div></div>
-    <div class="stat"><div class="num">161<small>分钟</small></div><div class="lbl">视频动画累计</div><div class="note">37 遍 · Wow 8/16 集 · 绘本 4 本</div></div>
+    <div class="stat"><div class="num">163<small>分钟</small></div><div class="lbl">视频动画累计</div><div class="note">38 遍 · Wow 8/16 集 · 视频绘本 5 本</div></div>
     <div class="stat"><div class="num">499<small>分钟</small></div><div class="lbl">熏听累计</div><div class="note">日均 50 分钟 · 12/07 起</div></div>
     <div class="stat"><div class="num">9<small>/10 首</small></div><div class="lbl">熏听池</div><div class="note">24:16 · 距上限 1 首</div></div>
   </div>
@@ -242,12 +243,13 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
     <div class="ep"><span class="ep-no">15</span><span class="ep-title">衣服（上）</span><span class="ep-meta"><span>5:14</span><span></span></span><span class="ep-count">—</span></div>
     <div class="ep"><span class="ep-no">16</span><span class="ep-title">衣服（下）</span><span class="ep-meta"><span>4:33</span><span></span></span><span class="ep-count">—</span></div>
   </div>
-  <h3 class="subh">其他补充 · 视频绘本<span class="subhint">累计 11 遍</span></h3>
+  <h3 class="subh">其他补充 · 视频绘本<span class="subhint">累计 12 遍</span></h3>
   <div class="mat-grid">
-    <div class="ep watched"><span class="ep-no">视频绘本</span><span class="ep-title">毛毛虫</span><span class="ep-meta"><span>—</span><span>已看</span></span><span class="ep-count">×6 遍</span></div>
-    <div class="ep watched"><span class="ep-no">视频绘本</span><span class="ep-title">Brown Bear</span><span class="ep-meta"><span>—</span><span>已看</span></span><span class="ep-count">×3 遍</span></div>
-    <div class="ep watched"><span class="ep-no">视频绘本</span><span class="ep-title">红气球</span><span class="ep-meta"><span>—</span><span>已看</span></span><span class="ep-count">×1 遍</span></div>
-    <div class="ep watched"><span class="ep-no">视频绘本</span><span class="ep-title">Go Away</span><span class="ep-meta"><span>—</span><span>已看</span></span><span class="ep-count">×1 遍</span></div>
+    <div class="ep watched"><span class="ep-no">视频绘本</span><span class="ep-title">毛毛虫</span><span class="ep-tag">牛津树</span><span class="ep-meta"><span>—</span><span>已看</span></span><span class="ep-count">×6 遍</span></div>
+    <div class="ep watched"><span class="ep-no">视频绘本</span><span class="ep-title">Brown Bear</span><span class="ep-tag">牛津树</span><span class="ep-meta"><span>—</span><span>已看</span></span><span class="ep-count">×3 遍</span></div>
+    <div class="ep watched"><span class="ep-no">视频绘本</span><span class="ep-title">红气球</span><span class="ep-tag">牛津树</span><span class="ep-meta"><span>—</span><span>已看</span></span><span class="ep-count">×1 遍</span></div>
+    <div class="ep watched"><span class="ep-no">视频绘本</span><span class="ep-title">Go Away</span><span class="ep-tag">SSS儿歌视频</span><span class="ep-meta"><span>—</span><span>已看</span></span><span class="ep-count">×1 遍</span></div>
+    <div class="ep watched"><span class="ep-no">视频绘本</span><span class="ep-title">One Little Finger</span><span class="ep-tag">SSS儿歌视频</span><span class="ep-meta"><span>—</span><span>已看</span></span><span class="ep-count">×1 遍</span></div>
   </div>
   <h3 class="subh">熏听池<span class="subhint">9 首 · 24:16</span></h3>
   <div class="pool">
@@ -280,7 +282,7 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
       <div class="week-body"><p><span class="focus">主线：故事07 身体1 + 08 身体2</span></p><ul>
         <li>12/14 ✅：02 颜色 + 07 身体1；Five Little Ducks + Five Little Pumpkins</li>
         <li>12/15 ✅：07 身体1 + 02 颜色；Five Little Pumpkins；绘本 毛毛虫 + Brown Bear</li>
-        <li>12/16 ✅：08 身体2 + 04 花园2；Five Little Pumpkins；绘本 毛毛虫 + Go Away</li>
+        <li>12/16 ✅：08 身体2 + 04 花园2；Five Little Pumpkins；视频绘本 毛毛虫 + Go Away + One Little Finger</li>
         <li>12/17：08 第 2 遍 + 绘本 1 本；12/18：07 复习 + 08 第 3 遍</li></ul></div></div>
   </div>
 </section>
@@ -301,7 +303,7 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
       <tr><td class="date">12/11–13</td><td class="pending">家长出差 · 空档</td><td>照常自动播 45 min/天</td><td>不追进度、不补看</td></tr>
       <tr><td class="date">12/14 一</td><td>02 颜色 + 07 身体1 ×1</td><td>Five Little Ducks + Five Little Pumpkins</td><td>19:30–19:50 补播 20 min</td></tr>
       <tr><td class="date">12/15 二</td><td>07 身体1 ×1 + 02 颜色 ×1</td><td>Five Little Pumpkins ×1</td><td>绘本：毛毛虫、Brown Bear</td></tr>
-      <tr class="today"><td class="date">12/16 三</td><td>08 身体2 ×1 + 04 花园2 ×1</td><td>Five Little Pumpkins ×1</td><td>绘本：毛毛虫、Go Away</td></tr>
+      <tr class="today"><td class="date">12/16 三</td><td>08 身体2 ×1 + 04 花园2 ×1 + One Little Finger</td><td>Five Little Pumpkins ×1</td><td>视频绘本：毛毛虫、Go Away、One Little Finger</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -318,12 +320,12 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
 
 <footer>
   <span>数据来源：~/.hermes/notes/kids-english-ledger.md（仅记录家长反馈）+ 熏听播放日志</span>
-  <span>更新于 2026-12-17 · v4 · 由 Hermes 生成</span>
+  <span>更新于 2026-12-17 · v5 · 由 Hermes 生成</span>
 </footer>
 </div>
 
 <script>
-const DAYS = [{"d": "2026-12-04", "c": 5, "s": 1163, "l": 0, "vt": "01×1 · 02×4", "lt": ""}, {"d": "2026-12-05", "c": 2, "s": 586, "l": 0, "vt": "03×1 · 毛毛虫", "lt": ""}, {"d": "2026-12-06", "c": 5, "s": 1391, "l": 0, "vt": "04×3 · 02×1 · 03×1", "lt": ""}, {"d": "2026-12-07", "c": 1, "s": 233, "l": 3660, "vt": "05×1", "lt": "Wheels×5 · Ducks×4 · Jungle×4 · OpenShut×4 · Hickory×2 · HSKT×2 · OldMac×2"}, {"d": "2026-12-08", "c": 3, "s": 824, "l": 3000, "vt": "05×1 · 04×1 · 毛毛虫", "lt": "Wheels×3 · Ducks×3 · Jungle×3 · OpenShut×3 · Hickory×2 · HSKT×2 · OldMac×2 · Airplanes×2"}, {"d": "2026-12-09", "c": 5, "s": 1356, "l": 1800, "vt": "06×2 · 毛毛虫 · Brown Bear · 红气球", "lt": "Wheels×2 · Ducks×2 · Jungle×2 · OpenShut×2 · Hickory×1 · HSKT×1 · OldMac×1 · Airplanes×1"}, {"d": "2026-12-10", "c": 6, "s": 1521, "l": 2700, "vt": "06×2 · 05×1 · 02×1 · 毛毛虫 · Brown Bear", "lt": "Wheels×3 · Ducks×3 · Jungle×3 · OpenShut×3 · Hickory×2 · HSKT×2 · OldMac×1 · Airplanes×1"}, {"d": "2026-12-11", "c": 0, "s": 0, "l": 2700, "vt": "", "lt": "Wheels×3 · Ducks×3 · Jungle×2 · OpenShut×2 · Hickory×2 · HSKT×2 · OldMac×2 · Airplanes×2"}, {"d": "2026-12-12", "c": 0, "s": 0, "l": 2700, "vt": "", "lt": "Wheels×3 · Ducks×3 · Jungle×2 · OpenShut×2 · Hickory×2 · HSKT×2 · OldMac×2 · Airplanes×2"}, {"d": "2026-12-13", "c": 0, "s": 0, "l": 2857, "vt": "", "lt": "Wheels×4 · Ducks×3 · Jungle×2 · OpenShut×2 · Hickory×2 · HSKT×2 · OldMac×2 · Airplanes×2"}, {"d": "2026-12-14", "c": 2, "s": 500, "l": 3900, "vt": "02×1 · 07×1", "lt": "Wheels×4 · Ducks×4 · Jungle×3 · OpenShut×3 · Hickory×3 · HSKT×3 · OldMac×3 · Airplanes×3"}, {"d": "2026-12-15", "c": 4, "s": 944, "l": 2700, "vt": "07×1 · 02×1 · 毛毛虫 · Brown Bear", "lt": "Wheels×2 · Ducks×2 · Jungle×2 · OpenShut×2 · Hickory×2 · HSKT×2 · OldMac×2 · Airplanes×2 · Pumpkins×1"}, {"d": "2026-12-16", "c": 4, "s": 1144, "l": 3900, "vt": "08×1 · 04×1 · 毛毛虫 · Go Away", "lt": "Wheels×3 · Ducks×3 · Jungle×3 · OpenShut×3 · Hickory×3 · HSKT×3 · OldMac×3 · Airplanes×3 · Pumpkins×1"}];
+const DAYS = [{"d": "2026-12-04", "c": 5, "s": 1163, "l": 0, "vt": "01×1 · 02×4", "lt": ""}, {"d": "2026-12-05", "c": 2, "s": 586, "l": 0, "vt": "03×1 · 毛毛虫", "lt": ""}, {"d": "2026-12-06", "c": 5, "s": 1391, "l": 0, "vt": "04×3 · 02×1 · 03×1", "lt": ""}, {"d": "2026-12-07", "c": 1, "s": 233, "l": 3660, "vt": "05×1", "lt": "Wheels×5 · Ducks×4 · Jungle×4 · OpenShut×4 · Hickory×2 · HSKT×2 · OldMac×2"}, {"d": "2026-12-08", "c": 3, "s": 824, "l": 3000, "vt": "05×1 · 04×1 · 毛毛虫", "lt": "Wheels×3 · Ducks×3 · Jungle×3 · OpenShut×3 · Hickory×2 · HSKT×2 · OldMac×2 · Airplanes×2"}, {"d": "2026-12-09", "c": 5, "s": 1356, "l": 1800, "vt": "06×2 · 毛毛虫 · Brown Bear · 红气球", "lt": "Wheels×2 · Ducks×2 · Jungle×2 · OpenShut×2 · Hickory×1 · HSKT×1 · OldMac×1 · Airplanes×1"}, {"d": "2026-12-10", "c": 6, "s": 1521, "l": 2700, "vt": "06×2 · 05×1 · 02×1 · 毛毛虫 · Brown Bear", "lt": "Wheels×3 · Ducks×3 · Jungle×3 · OpenShut×3 · Hickory×2 · HSKT×2 · OldMac×1 · Airplanes×1"}, {"d": "2026-12-11", "c": 0, "s": 0, "l": 2700, "vt": "", "lt": "Wheels×3 · Ducks×3 · Jungle×2 · OpenShut×2 · Hickory×2 · HSKT×2 · OldMac×2 · Airplanes×2"}, {"d": "2026-12-12", "c": 0, "s": 0, "l": 2700, "vt": "", "lt": "Wheels×3 · Ducks×3 · Jungle×2 · OpenShut×2 · Hickory×2 · HSKT×2 · OldMac×2 · Airplanes×2"}, {"d": "2026-12-13", "c": 0, "s": 0, "l": 2857, "vt": "", "lt": "Wheels×4 · Ducks×3 · Jungle×2 · OpenShut×2 · Hickory×2 · HSKT×2 · OldMac×2 · Airplanes×2"}, {"d": "2026-12-14", "c": 2, "s": 500, "l": 3900, "vt": "02×1 · 07×1", "lt": "Wheels×4 · Ducks×4 · Jungle×3 · OpenShut×3 · Hickory×3 · HSKT×3 · OldMac×3 · Airplanes×3"}, {"d": "2026-12-15", "c": 4, "s": 944, "l": 2700, "vt": "07×1 · 02×1 · 毛毛虫 · Brown Bear", "lt": "Wheels×2 · Ducks×2 · Jungle×2 · OpenShut×2 · Hickory×2 · HSKT×2 · OldMac×2 · Airplanes×2 · Pumpkins×1"}, {"d": "2026-12-16", "c": 5, "s": 1276, "l": 3900, "vt": "08×1 · 04×1 · 毛毛虫 · Go Away · One Little Finger", "lt": "Wheels×3 · Ducks×3 · Jungle×3 · OpenShut×3 · Hickory×3 · HSKT×3 · OldMac×3 · Airplanes×3 · Pumpkins×1"}];
 const WEEKS = [
   {k:"第1周", a:"2026-12-04", b:"2026-12-06"},
   {k:"第2周", a:"2026-12-07", b:"2026-12-13"},
@@ -423,7 +425,7 @@ function render() {
   const vmin = DAYS.reduce((s,d)=>s+d.s,0);
   const lt = DAYS.reduce((s,d)=>s+d.l,0);
   document.getElementById("tabmeta").innerHTML = tab === "video"
-    ? '累计 <b>' + Math.round(vmin/60) + ' 分钟</b> · ' + vt + ' 遍 · Wow 已看 8/16 集 · 绘本 4 本'
+    ? '累计 <b>' + Math.round(vmin/60) + ' 分钟</b> · ' + vt + ' 遍 · Wow 已看 8/16 集 · 视频绘本 5 本'
     : '累计 <b>' + Math.round(lt/60) + ' 分钟</b>（' + fmt(lt/3600) + ' 小时）· 日均 <b>' + Math.round(lt/60/10) + ' 分钟</b> · 池 9 首';
 
   const chart = document.getElementById("chart");
