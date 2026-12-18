@@ -205,7 +205,7 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
   <div class="stamp">第三周 · 进行中</div>
   <div class="kicker">English · 3岁半 · 家庭启蒙</div>
   <h1>英语启蒙<em>执行台账</em></h1>
-  <p class="sub">主线 Wow English · 熏听 SSS（6 首 / 19:11）· 绘本动画。判断只看三件事：<strong>Wow 看没看</strong>、<strong>指令有没有反应</strong>、<strong>SSS 有没有听</strong>。</p>
+  <p class="sub">主线 Wow English · 熏听 SSS（4 首 / 12:10）· 绘本动画。判断只看三件事：<strong>Wow 看没看</strong>、<strong>指令有没有反应</strong>、<strong>SSS 有没有听</strong>。</p>
 </header>
 
 <section class="reveal">
@@ -214,7 +214,7 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
     <div class="stat"><div class="num">15<small>天</small></div><div class="lbl">已记录（12/04 起）</div><div class="note">第三周第 4 天</div></div>
     <div class="stat"><div class="num">175<small>分钟</small></div><div class="lbl">视频动画累计</div><div class="note">41 遍 · Wow 8/16 集 · 视频绘本 5 本</div></div>
     <div class="stat"><div class="num">589<small>分钟</small></div><div class="lbl">熏听累计</div><div class="note">日均 49 分钟 · 12/07 起</div></div>
-    <div class="stat"><div class="num">6<small>/6 首</small></div><div class="lbl">熏听池</div><div class="note">19:11 · 上限 6 首</div></div>
+    <div class="stat"><div class="num">4<small>/6 首</small></div><div class="lbl">熏听池</div><div class="note">12:10 · 待补 Go Away</div></div>
     <div class="stat" id="vstat"><div class="num"><span id="vnum">21</span><small id="vden">/300</small></div><div class="lbl">听力词汇</div><div class="note">词表 300 个 · <span id="vpct">7</span>%</div></div>
   </div>
 </section>
@@ -284,14 +284,12 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
     <div class="ep watched"><span class="ep-no">视频绘本</span><span class="ep-title">Go Away</span><span class="ep-tag">SSS儿歌视频</span><span class="ep-meta"><span>—</span><span>已看</span></span><span class="ep-count">×1 遍</span></div>
     <div class="ep watched"><span class="ep-no">视频绘本</span><span class="ep-title">One Little Finger</span><span class="ep-tag">SSS儿歌视频</span><span class="ep-meta"><span>—</span><span>已看</span></span><span class="ep-count">×1 遍</span></div>
   </div>
-  <h3 class="subh">熏听池<span class="subhint">6 首 · 19:11</span></h3>
+  <h3 class="subh">熏听池<span class="subhint">4 首 · 12:10</span></h3>
   <div class="pool">
-    <div class="song"><span class="no">00</span><span class="name">The Wheels On The Bus</span><span class="dur">2:37</span><div class="track"><i data-w="157"></i></div></div>
-    <div class="song"><span class="no">01</span><span class="name">Five Little Ducks</span><span class="dur">2:53</span><div class="track"><i data-w="173"></i></div></div>
-    <div class="song"><span class="no">02</span><span class="name">Hickory Dickory Dock</span><span class="dur">3:01</span><div class="track"><i data-w="181"></i></div></div>
-    <div class="song"><span class="no">03</span><span class="name">Old MacDonald</span><span class="dur">3:29</span><div class="track"><i data-w="209"></i></div></div>
-    <div class="song"><span class="no">04</span><span class="name">Five Little Pumpkins</span><span class="dur">3:19</span><div class="track"><i data-w="199"></i></div></div>
-    <div class="song new"><span class="no">05</span><span class="name">Wow English 故事02 颜色</span><span class="dur">3:52</span><div class="track"><i data-w="232"></i></div></div>
+    <div class="song new"><span class="no">00</span><span class="name">Wow English 故事02 颜色</span><span class="dur">3:52</span><div class="track"><i data-w="232"></i></div></div>
+    <div class="song"><span class="no">01</span><span class="name">Five Little Pumpkins</span><span class="dur">3:19</span><div class="track"><i data-w="199"></i></div></div>
+    <div class="song"><span class="no">02</span><span class="name">Five Little Ducks</span><span class="dur">2:53</span><div class="track"><i data-w="173"></i></div></div>
+    <div class="song"><span class="no">03</span><span class="name">10 Little Airplanes</span><span class="dur">2:06</span><div class="track"><i data-w="126"></i></div></div>
   </div>
 </section>
 
@@ -342,7 +340,7 @@ footer{margin-top:64px;border-top:2px dashed var(--line);padding-top:20px;font-s
 
 <footer>
   <span>数据来源：~/.hermes/notes/kids-english-ledger.md（仅记录家长反馈）+ 熏听播放日志</span>
-  <span>更新于 2026-12-18 · v23 · 由 Hermes 生成</span>
+  <span>更新于 2026-12-18 · v24 · 由 Hermes 生成</span>
 </footer>
 </div>
 
@@ -448,7 +446,7 @@ function render() {
   const lt = DAYS.reduce((s,d)=>s+d.l,0);
   document.getElementById("tabmeta").innerHTML = tab === "video"
     ? '累计 <b>' + Math.round(vmin/60) + ' 分钟</b> · ' + vt + ' 遍 · Wow 已看 8/16 集 · 视频绘本 5 本'
-    : '累计 <b>' + Math.round(lt/60) + ' 分钟</b>（' + fmt(lt/3600) + ' 小时）· 日均 <b>' + Math.round(lt/60/10) + ' 分钟</b> · 池 6 首';
+    : '累计 <b>' + Math.round(lt/60) + ' 分钟</b>（' + fmt(lt/3600) + ' 小时）· 日均 <b>' + Math.round(lt/60/10) + ' 分钟</b> · 池 4 首';
 
   const chart = document.getElementById("chart");
   if (dim === "cal") {
